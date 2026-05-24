@@ -1,4 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom";
+import AppHeader from "./AppHeader";
 import { authStore } from "../store/authStore";
 
 export default function ProtectedRoute() {
@@ -6,5 +7,10 @@ export default function ProtectedRoute() {
     return <Navigate to="/login" replace />;
   }
 
-  return <Outlet />;
+  return (
+    <>
+      <AppHeader />
+      <Outlet />
+    </>
+  );
 }
